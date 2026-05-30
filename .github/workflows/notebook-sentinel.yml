@@ -1,0 +1,29 @@
+name: Notebook Sentinel
+
+on:
+  pull_request:
+    paths:
+      - "**/*.ipynb"
+      - "notebook-sentinel.yml"
+      - ".github/workflows/notebook-sentinel.yml"
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Notebook Sentinel
+        run: pip install .
+      - name: Scan notebooks
+        run: notebook-sentinel scan . --format sarif --output notebook-sentinel.sarif
+      - name: Upload SARIF
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: notebook-sentinel.sarif

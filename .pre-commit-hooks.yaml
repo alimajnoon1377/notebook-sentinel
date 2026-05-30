@@ -1,0 +1,6 @@
+- id: notebook-sentinel
+  name: Notebook Sentinel
+  description: Cell-aware security audit for Jupyter notebooks.
+  entry: notebook-sentinel scan --format markdown
+  language: python
+  files: \.ipynb$

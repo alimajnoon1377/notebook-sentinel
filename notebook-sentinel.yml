@@ -1,0 +1,32 @@
+risk:
+  fail_on: high
+  max_score: 70
+
+allowlist:
+  domains:
+    - raw.githubusercontent.com
+    - pypi.org
+    - files.pythonhosted.org
+  packages:
+    - pandas
+    - numpy
+    - matplotlib
+    - scikit-learn
+
+rules:
+  secret-detection: true
+  shell-commands: true
+  network-access: true
+  filesystem-access: true
+  python-ast: true
+  output-scanning: true
+
+sensitive_paths:
+  - ".env"
+  - "~/.ssh/id_rsa"
+  - "credentials.json"
+  - ".aws/credentials"
+  - "kubeconfig"
+  - ".netrc"
+  - "/etc/passwd"
+  - "/etc/shadow"
